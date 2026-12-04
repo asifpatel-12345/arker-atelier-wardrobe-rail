@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKER ATELIER — Interactive Wardrobe Rail</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="brand" onclick="switchTab('wardrobe')">
+      <span class="brand-dot"></span>
+      <span>PARKER ATELIER</span>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="wardrobe" onclick="switchTab('wardrobe')">Wardrobe Rail</button>
+      <button class="tab-btn" data-tab="collection" onclick="switchTab('collection')">Full Collection</button>
+      <button class="tab-btn" data-tab="delivery" onclick="switchTab('delivery')">Shipping &amp; Payment</button>
+      <button class="tab-btn" data-tab="help" onclick="switchTab('help')">Help &amp; Contact</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="bag-btn" onclick="toggleCart(true)">
+        <span>Bag</span>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TAB 1: Interactive Wardrobe Rail -->
+  <main id="tab-wardrobe" class="tab-section active">
+    <div class="rail-header">
+      <p class="eyebrow">CURATED SHIRT RACK • INTERACTIVE HANGERS</p>
+      <h1>Click Any Shirt on the Rail</h1>
+      <p class="subtext">Har shirt angled latki hui hai — click karte hi seedhi hokar front view aur poori details niche khulegi.</p>
+    </div>
+
+    <!-- Physical Steel Rod & Real Hanging Shirts -->
+    <section class="wardrobe-stage">
+      <div class="steel-rod">
+        <div class="rod-bracket left"></div>
+        <div class="rod-bracket right"></div>
+      </div>
+
+      <div class="rail-track" id="railTrack"></div>
+    </section>
+
+    <!-- Selected Shirt Details Card -->
+    <section class="garment-details-card" id="detailsPanel">
+      <div class="details-preview">
+        <img id="detailPreviewImg" src="" alt="Selected Shirt" />
+      </div>
+
+      <div class="details-left">
+        <span class="badge" id="detailTag">STUDIO EDITION</span>
+        <h2 id="detailName">The Lite Brown Classic Shirt</h2>
+        <p class="detail-price" id="detailPrice">₹1,799</p>
+        <p class="detail-desc" id="detailDesc">
+          Tailored luxury cotton shirt with breathable weave, crisp collar structure, and effortless everyday drape.
+        </p>
+
+        <div class="specs-grid">
+          <div class="spec-box">
+            <span class="spec-label">Fabric</span>
+            <span class="spec-val" id="detailFabric">100% Premium Cotton</span>
+          </div>
+          <div class="spec-box">
+            <span class="spec-label">Fit</span>
+            <span class="spec-val" id="detailFit">Tailored Regular Fit</span>
+          </div>
+          <div class="spec-box">
+            <span class="spec-label">Dispatch</span>
+            <span class="spec-val">Within 24 Hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-right">
+        <div class="size-selector">
+          <span class="spec-label">Select Size</span>
+          <div class="sizes" id="sizeButtons">
+            <button type="button" class="size-btn" onclick="selectSize(this, 'S')">S</button>
+            <button type="button" class="size-btn active" onclick="selectSize(this, 'M')">M</button>
+            <button type="button" class="size-btn" onclick="selectSize(this, 'L')">L</button>
+            <button type="button" class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <button type="button" class="btn-primary" onclick="addToBag(false)">Add to Bag</button>
+          <button type="button" class="btn-gold" onclick="addToBag(true)">Buy Now — Express</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TAB 2: Full Collection -->
+  <section id="tab-collection" class="tab-section">
+    <div class="rail-header">
+      <p class="eyebrow">COMPLETE CATALOG</p>
+      <h1>All 5 Featured Shirts</h1>
+      <p class="subtext">Kisi bhi shirt par click karke rail par seedha inspect karein.</p>
+    </div>
+    <div class="lookbook-grid" id="lookbookGrid"></div>
+  </section>
+
+  <!-- TAB 3: Shipping & Payment -->
+  <section id="tab-delivery" class="tab-section">
+    <div class="rail-header">
+      <p class="eyebrow">TRANSPARENT LOGISTICS</p>
+      <h1>Online Payment, Cash &amp; Delivery</h1>
+    </div>
+
+    <div class="info-cards-grid">
+      <div class="info-card">
+        <h3>Online Payment (UPI / Card / NetBanking)</h3>
+        <p>GPay, PhonePe, Paytm, Debit/Credit card aur NetBanking se turant payment confirm hota hai.</p>
+      </div>
+      <div class="info-card">
+        <h3>Cash on Delivery (Offline Cash)</h3>
+        <p>Ghar par parcel aane ke baad cash ya doorstep UPI scan karke payment karein.</p>
+      </div>
+      <div class="info-card">
+        <h3>Fast Delivery</h3>
+        <p>Standard delivery 3–5 working days mein aur Express delivery 1–2 din mein available hai.</p>
+      </div>
+      <div class="info-card">
+        <h3>Easy Size Exchange</h3>
+        <p>7 din ke andar size exchange ki suvidha available hai.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Help & Contact -->
+  <section id="tab-help" class="tab-section">
+    <div class="rail-header">
+      <p class="eyebrow">DIRECT SUPPORT</p>
+      <h1>Help &amp; Contact</h1>
+    </div>
+
+    <div class="contact-wrapper">
+      <div class="contact-card">
+        <h3>Direct Support Details</h3>
+        <div class="contact-item">
+          <span class="c-label">Phone / WhatsApp</span>
+          <a href="tel:+917498889295" class="c-value">+91 74988 89295</a>
+        </div>
+        <div class="contact-item">
+          <span class="c-label">Email Address</span>
+          <a href="mailto:asif.patel.2807@gmail.com" class="c-value">asif.patel.2807@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="c-label">Support Hours</span>
+          <span class="c-value">Mon – Sat, 10:00 AM – 8:00 PM IST</span>
+        </div>
+      </div>
+
+      <form class="help-form" onsubmit="submitHelpForm(event)">
+        <h3>Send Quick Query</h3>
+        <input type="text" placeholder="Aapka Naam" required />
+        <input type="text" placeholder="Phone Number ya Email" required />
+        <textarea rows="4" placeholder="Apna message ya order query likhein..." required></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+        <p id="helpStatus" class="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your Bag</h3>
+      <button type="button" class="close-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">Aapka bag abhi khaali hai. Rail se shirt select karein.</p>
+    </div>
+
+    <div class="checkout-box" id="checkoutBox" style="display:none;">
+      <div class="price-summary">
+        <div class="sum-row"><span>Subtotal</span><span id="subTotal">₹0</span></div>
+        <div class="sum-row"><span>Delivery</span><span id="deliveryFee">FREE</span></div>
+        <div class="sum-row total"><span>Total</span><span id="grandTotal">₹0</span></div>
+      </div>
+
+      <form id="checkoutForm" onsubmit="placeOrder(event)">
+        <h4>1. Delivery Address</h4>
+        <input type="text" id="custName" placeholder="Full Name" required />
+        <input type="tel" id="custPhone" placeholder="Phone Number (10 digits)" required />
+        <input type="text" id="custAddress" placeholder="Full Address, City & Pincode" required />
+
+        <div class="delivery-speed">
+          <label class="radio-card">
+            <input type="radio" name="deliveryType" value="standard" checked onchange="updateTotals()" />
+            <span>Standard Delivery (3–5 Days • Free)</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="deliveryType" value="express" onchange="updateTotals()" />
+            <span>Express Delivery (+₹149)</span>
+          </label>
+        </div>
+
+        <h4>2. Payment Method</h4>
+        <div class="payment-options">
+          <label class="radio-card">
+            <input type="radio" name="payMode" value="Online Payment (UPI / Card)" checked onchange="toggleUpiBox()" />
+            <span>Online Payment (UPI / Card)</span>
+          </label>
+          <div id="onlinePayHint" class="pay-hint">
+            UPI ID: <strong>7498889295@upi</strong>
+          </div>
+
+          <label class="radio-card">
+            <input type="radio" name="payMode" value="Cash on Delivery (Offline Cash)" onchange="toggleUpiBox()" />
+            <span>Cash on Delivery (Offline Cash)</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-gold full-width">Place Order</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+      <div class="check-circle">✓</div>
+      <h2>Order Placed!</h2>
+      <p id="orderReceiptText"></p>
+      <p class="modal-help">Help ke liye: <strong>+91 74988 89295</strong> | <strong>asif.patel.2807@gmail.com</strong></p>
+      <button type="button" class="btn-primary" onclick="closeOrderModal()">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
